@@ -1,10 +1,18 @@
 {
   "name": "dsh-capability-inspector",
   "version": "0.1.0",
-  "description": "Read-only runtime capability diagnostics for DeepSeek Harness",
+  "description": "DeepSeek Harness Doctor: read-only DSH runtime capability diagnostics for tools, models, skills, workspaces, sessions, plugins, and MCP troubleshooting",
   "type": "module",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tree201/dsh-capability-inspector.git"
+  },
+  "homepage": "https://github.com/tree201/dsh-capability-inspector#readme",
+  "bugs": {
+    "url": "https://github.com/tree201/dsh-capability-inspector/issues"
+  },
   "exports": {
     ".": {
       "types": "./lib/index.d.ts",
@@ -16,6 +24,8 @@
     "lib",
     "cordis.patch.yml",
     "README.md",
+    "README.zh-CN.md",
+    "llms.txt",
     "LICENSE"
   ],
   "scripts": {
@@ -31,9 +41,16 @@
   },
   "keywords": [
     "deepseek-harness",
+    "deepseek-harness-plugin",
     "dsh",
     "dsh-plugin",
-    "diagnostics"
+    "dsh-doctor",
+    "diagnostics",
+    "capability-inspector",
+    "capability-matrix",
+    "runtime-health-check",
+    "mcp-troubleshooting",
+    "agent-tools"
   ],
   "license": "MIT",
   "peerDependencies": {

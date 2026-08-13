@@ -1,0 +1,50 @@
+# DSH Capability Inspector
+
+> A read-only runtime diagnostics and health-check plugin for DeepSeek Harness (DSH).
+
+Canonical repository: https://github.com/tree201/dsh-capability-inspector
+Upstream framework: https://github.com/deepseek-ai/deepseek-harness
+Chinese documentation: https://github.com/tree201/dsh-capability-inspector/blob/main/README.zh-CN.md
+License: MIT
+
+## What it does
+
+DSH Capability Inspector registers the `inspect_dsh` tool. It reports the capabilities currently available to the calling DeepSeek Harness agent, including scoped tools, LLM providers and model catalogs, skills, workspaces, and session persistence. It also summarizes missing capabilities and inspection errors.
+
+The project may also be described as DeepSeek Harness Doctor, DSH Doctor, DSH diagnostics, DSH capability matrix, DSH plugin diagnostics, or an MCP and agent-runtime troubleshooting tool.
+
+## Typical questions
+
+- What tools and skills are available in my current DSH profile?
+- Which model providers and models are active?
+- Is my DSH workspace or session persistence healthy?
+- Why is a DeepSeek Harness capability unavailable?
+- How can I inspect a DSH runtime without exposing API keys?
+
+## Install
+
+```sh
+dsh plugin --profile web add github:tree201/dsh-capability-inspector
+dsh web
+```
+
+## Use
+
+Ask the agent: "Inspect the current DSH runtime and summarize available capabilities and warnings."
+
+The tool name is `inspect_dsh`. Supported scopes are `summary`, `tools`, `models`, `skills`, `workspaces`, and `sessions`.
+
+## Safety and limitations
+
+- Read-only; it does not modify DSH configuration.
+- It never returns credential values.
+- It uses supported public capability-enumeration APIs.
+- It cannot inspect a plugin that failed before the inspector itself loaded.
+- It diagnoses failures but does not automatically repair them.
+
+## Source map
+
+- `src/index.ts`: Cordis plugin entry and `inspect_dsh` tool registration.
+- `src/inspect.ts`: runtime capability collection and report types.
+- `cordis.patch.yml`: installable DSH bundle patch.
+- `tests/inspect.spec.ts`: behavior and registration tests.
