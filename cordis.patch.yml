@@ -1,0 +1,3 @@
+- insert:
+    - id: capability-inspector
+      name: dsh-capability-inspector
